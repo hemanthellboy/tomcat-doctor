@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1",
+  "timestamp": "2026-01-06T12:30:00Z",
+  "agent": {
+    "tomcat.name": "payments-service",
+    "jvm.pid": 24123,
+    "host.name": "prod-app-01",
+    "intervalSeconds": 10,
+    "longRunningSeconds": 180
+  },
+  "jvm": {
+    "heap": {
+      "usedBytes": 1879048192,
+      "committedBytes": 2684354560,
+      "maxBytes": 4294967296
+    },
+    "nonHeap": {
+      "usedBytes": 183500800,
+      "committedBytes": 207618048,
+      "maxBytes": -1
+    },
+    "gc": {
+      "collectionCount": 421,
+      "collectionTimeMs": 18234
+    },
+    "process": {
+      "availableProcessors": 8
+    }
+  },
+  "tomcat": {
+    "httpThreads": {
+      "active": 198,
+      "max": 200
+    },
+    "sessions": {
+      "active": 14320
+    }
+  },
+  "requests": [
+    {
+      "uri": "/payments/checkout",
+      "method": "POST",
+      "status": 200,
+      "executionTimeMs": 4120,
+      "threadName": "http-nio-8080-exec-197",
+      "timestamp": "2026-01-06T12:29:59.812Z"
+    },
+    {
+      "uri": "/health",
+      "method": "GET",
+      "status": 200,
+      "executionTimeMs": 12,
+      "threadName": "http-nio-8080-exec-12",
+      "timestamp": "2026-01-06T12:29:59.914Z"
+    }
+  ],
+  "threadSummary": {
+    "counts": {
+      "total": 220,
+      "runnable": 18,
+      "blocked": 185,
+      "waiting": 9,
+      "timedWaiting": 6,
+      "new": 0,
+      "terminated": 0,
+      "longRunning": 7
+    }
+  },
+  "threads": [
+    {
+      "id": 4812,
+      "name": "http-nio-8080-exec-197",
+      "state": "BLOCKED",
+      "daemon": true,
+      "priority": 5,
+      "cpuTimeNs": 12488991000,
+      "blockedTimeMs": 192340,
+      "waitedTimeMs": 0,
+      "lockName": "java.util.concurrent.locks.ReentrantLock$NonfairSync@3c0f93f2",
+      "lockOwnerName": "HikariPool-1 housekeeper",
+      "lockOwnerId": 205,
+      "sameStackSeconds": 212,
+      "isLongRunning": true,
+      "stack": [
+        "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:715)",
+        "java.util.concurrent.locks.ReentrantLock.lock(ReentrantLock.java:285)",
+        "com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:186)",
+        "com.myco.payments.db.Db.getConnection(Db.java:77)",
+        "com.myco.payments.service.CheckoutService.authorize(CheckoutService.java:211)",
+        "com.myco.payments.web.CheckoutServlet.doPost(CheckoutServlet.java:98)",
+        "jakarta.servlet.http.HttpServlet.service(HttpServlet.java:665)",
+        "org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)"
+      ]
+    },
+    {
+      "id": 4901,
+      "name": "Catalina-utility-1",
+      "state": "RUNNABLE",
+      "daemon": true,
+      "priority": 5,
+      "cpuTimeNs": 891230000,
+      "blockedTimeMs": 0,
+      "waitedTimeMs": 0,
+      "lockName": null,
+      "lockOwnerName": null,
+      "lockOwnerId": -1,
+      "sameStackSeconds": 0,
+      "isLongRunning": false,
+      "stack": [
+        "org.apache.catalina.core.StandardThreadExecutor$Worker.run(StandardThreadExecutor.java:659)",
+        "java.lang.Thread.run(Thread.java:840)"
+      ]
+    }
+  ]
+}

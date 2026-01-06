@@ -1,0 +1,9 @@
+tomcatdoctor/collectors/ThreadDumpCollector$1.class
+tomcatdoctor/collectors/ThreadDumpCollector.class
+tomcatdoctor/DoctorAgent$AgentConfig.class
+tomcatdoctor/collectors/LongRunningThreadTracker.class
+tomcatdoctor/collectors/LongRunningThreadTracker$Result.class
+tomcatdoctor/collectors/ThreadDumpCollector$ThreadDump.class
+tomcatdoctor/DoctorAgent$Snapshot.class
+tomcatdoctor/collectors/LongRunningThreadTracker$Observation.class
+tomcatdoctor/DoctorAgent.class

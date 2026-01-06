@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1",
+  "timestamp": "2026-01-06T12:50:00Z",
+  "agent": {
+    "tomcat.name": "auth-service",
+    "jvm.pid": 26001,
+    "host.name": "prod-app-03",
+    "intervalSeconds": 10,
+    "longRunningSeconds": 180
+  },
+  "jvm": {
+    "heap": {
+      "usedBytes": 1342177280,
+      "committedBytes": 2147483648,
+      "maxBytes": 4294967296
+    },
+    "nonHeap": {
+      "usedBytes": 180355072,
+      "committedBytes": 201326592,
+      "maxBytes": -1
+    },
+    "gc": {
+      "collectionCount": 200,
+      "collectionTimeMs": 5000
+    },
+    "process": {
+      "availableProcessors": 8
+    }
+  },
+  "tomcat": {
+    "httpThreads": {
+      "active": 40,
+      "max": 200
+    },
+    "sessions": {
+      "active": 1200
+    }
+  },
+  "requests": [
+    {
+      "uri": "/login",
+      "method": "POST",
+      "status": 200,
+      "executionTimeMs": 450,
+      "threadName": "http-nio-8082-exec-7",
+      "timestamp": "2026-01-06T12:49:59.950Z"
+    }
+  ],
+  "threadSummary": {
+    "counts": {
+      "total": 180,
+      "runnable": 10,
+      "blocked": 2,
+      "waiting": 160,
+      "timedWaiting": 8,
+      "new": 0,
+      "terminated": 0,
+      "longRunning": 1
+    }
+  },
+  "threads": [
+    {
+      "id": 7007,
+      "name": "http-nio-8082-exec-7",
+      "state": "WAITING",
+      "daemon": true,
+      "priority": 5,
+      "cpuTimeNs": 120000000,
+      "blockedTimeMs": 0,
+      "waitedTimeMs": 300000,
+      "lockName": "java.util.concurrent.CompletableFuture$Signaller@1a2b3c",
+      "lockOwnerName": null,
+      "lockOwnerId": -1,
+      "sameStackSeconds": 240,
+      "isLongRunning": true,
+      "stack": [
+        "java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2075)",
+        "com.myco.auth.oidc.OidcClient.fetchJwks(OidcClient.java:155)",
+        "com.myco.auth.service.LoginService.login(LoginService.java:92)",
+        "com.myco.auth.web.LoginServlet.doPost(LoginServlet.java:63)",
+        "jakarta.servlet.http.HttpServlet.service(HttpServlet.java:665)",
+        "org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)"
+      ]
+    }
+  ]
+}

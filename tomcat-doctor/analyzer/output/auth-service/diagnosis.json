@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1",
+  "host": "prod-app-03",
+  "tomcat": "auth-service",
+  "timestamp": "2026-01-06T12:50:00+00:00",
+  "rootCause": "Stuck thread detected",
+  "evidence": [
+    "Max same-stack duration 240s",
+    "http-nio-8082-exec-7 stuck 240s at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2075)"
+  ],
+  "recommendedActions": [
+    "Identify dependency from stack trace (DB pool, HTTP client, locks)",
+    "Mitigate the dependency (timeouts, pool sizing, downstream health)",
+    "If immediate relief required: restart Tomcat (last resort)"
+  ],
+  "unhealthy": true,
+  "ruleEvaluations": [
+    {
+      "rule": "thread_pool_exhaustion",
+      "fired": false,
+      "facts": {
+        "blockedRatio": 0.011111111111111112,
+        "avgRequestMs": 450.0,
+        "thresholdBlockedRatio": 0.7,
+        "thresholdAvgRequestMs": 2000.0
+      }
+    },
+    {
+      "rule": "memory_pressure_gc_stalls",
+      "fired": false,
+      "facts": {
+        "longRunningThreads": 1,
+        "gcTimeDeltaMs": null,
+        "gcTimeTotalMs": 5000,
+        "thresholdLongRunningThreads": 5,
+        "thresholdGcDeltaMs": 5000
+      }
+    },
+    {
+      "rule": "stuck_thread_detected",
+      "fired": true,
+      "facts": {
+        "maxSameStackSeconds": 240,
+        "thresholdStuckSeconds": 180
+      }
+    }
+  ]
+}

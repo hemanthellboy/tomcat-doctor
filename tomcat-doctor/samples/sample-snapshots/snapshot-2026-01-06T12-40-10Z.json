@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1",
+  "timestamp": "2026-01-06T12:40:10Z",
+  "agent": {
+    "tomcat.name": "catalog-service",
+    "jvm.pid": 25200,
+    "host.name": "prod-app-02",
+    "intervalSeconds": 10,
+    "longRunningSeconds": 180
+  },
+  "jvm": {
+    "heap": {
+      "usedBytes": 3489660928,
+      "committedBytes": 4026531840,
+      "maxBytes": 4294967296
+    },
+    "nonHeap": {
+      "usedBytes": 215613440,
+      "committedBytes": 235929600,
+      "maxBytes": -1
+    },
+    "gc": {
+      "collectionCount": 1032,
+      "collectionTimeMs": 37250
+    },
+    "process": {
+      "availableProcessors": 8
+    }
+  },
+  "tomcat": {
+    "httpThreads": {
+      "active": 140,
+      "max": 200
+    },
+    "sessions": {
+      "active": 8200
+    }
+  },
+  "requests": [
+    {
+      "uri": "/catalog/search",
+      "method": "GET",
+      "status": 200,
+      "executionTimeMs": 1200,
+      "threadName": "http-nio-8081-exec-42",
+      "timestamp": "2026-01-06T12:40:09.920Z"
+    }
+  ],
+  "threadSummary": {
+    "counts": {
+      "total": 250,
+      "runnable": 25,
+      "blocked": 12,
+      "waiting": 193,
+      "timedWaiting": 20,
+      "new": 0,
+      "terminated": 0,
+      "longRunning": 7
+    }
+  },
+  "threads": [
+    {
+      "id": 6101,
+      "name": "http-nio-8081-exec-42",
+      "state": "RUNNABLE",
+      "daemon": true,
+      "priority": 5,
+      "cpuTimeNs": 25890000000,
+      "blockedTimeMs": 0,
+      "waitedTimeMs": 0,
+      "lockName": null,
+      "lockOwnerName": null,
+      "lockOwnerId": -1,
+      "sameStackSeconds": 200,
+      "isLongRunning": true,
+      "stack": [
+        "com.myco.catalog.search.LuceneQuery.execute(LuceneQuery.java:311)",
+        "com.myco.catalog.service.SearchService.search(SearchService.java:122)",
+        "com.myco.catalog.web.SearchServlet.doGet(SearchServlet.java:88)",
+        "jakarta.servlet.http.HttpServlet.service(HttpServlet.java:555)",
+        "org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)"
+      ]
+    }
+  ]
+}

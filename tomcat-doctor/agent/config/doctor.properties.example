@@ -1,0 +1,18 @@
+# Tomcat Doctor agent config
+# Pass this file path as -javaagent:...=<path>
+
+# REQUIRED in real deployments
+# Unique per Tomcat instance
+# Examples: payments-service, catalog-service, tomcat-A
+
+tomcat.name=payments-service
+
+# Snapshot collection cadence
+snapshot.intervalSeconds=10
+
+# Where to write snapshots (per tomcat.name subfolder will be created)
+# Default is /var/log/tomcat-doctor
+snapshot.outputDir=/var/log/tomcat-doctor
+
+# Long-running definition: same stack signature persists > threshold seconds
+thread.longRunningSeconds=180

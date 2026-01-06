@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Created-By: Maven JAR Plugin 3.4.2
+Build-Jdk-Spec: 25
+Can-Redefine-Classes: false
+Can-Retransform-Classes: false
+Premain-Class: tomcatdoctor.DoctorAgent
+

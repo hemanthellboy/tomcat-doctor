@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "host": "prod-app-01",
+  "tomcat": "payments-service",
+  "timestamp": "2026-01-06T12:30:00+00:00",
+  "rootCause": "Thread pool exhaustion",
+  "evidence": [
+    "84% threads BLOCKED",
+    "Avg request time 2.1s"
+  ],
+  "recommendedActions": [
+    "Check DB pool usage and timeouts (connection starvation often shows as BLOCKED/WAITING)",
+    "Look for synchronized hotspots or lock contention in top stack traces",
+    "Increase pool sizes only with understanding of downstream capacity",
+    "If immediate relief required: restart Tomcat (last resort)"
+  ],
+  "unhealthy": true,
+  "ruleEvaluations": [
+    {
+      "rule": "thread_pool_exhaustion",
+      "fired": true,
+      "facts": {
+        "blockedRatio": 0.8409090909090909,
+        "avgRequestMs": 2066.0,
+        "thresholdBlockedRatio": 0.7,
+        "thresholdAvgRequestMs": 2000.0
+      }
+    }
+  ]
+}

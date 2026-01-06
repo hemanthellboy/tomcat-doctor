@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1",
+  "host": "prod-app-02",
+  "tomcat": "catalog-service",
+  "timestamp": "2026-01-06T12:40:10+00:00",
+  "rootCause": "Memory pressure causing GC stalls",
+  "evidence": [
+    "7 long-running threads",
+    "GC time 7.2s in last snapshot window"
+  ],
+  "recommendedActions": [
+    "Inspect heap usage trend and allocation churn",
+    "Check for memory leak indicators (heap keeps rising)",
+    "Consider tuning GC or reducing allocation pressure",
+    "If service is wedged: restart after capturing evidence (thread dumps + snapshot)"
+  ],
+  "unhealthy": true,
+  "ruleEvaluations": [
+    {
+      "rule": "thread_pool_exhaustion",
+      "fired": false,
+      "facts": {
+        "blockedRatio": 0.048,
+        "avgRequestMs": 1200.0,
+        "thresholdBlockedRatio": 0.7,
+        "thresholdAvgRequestMs": 2000.0
+      }
+    },
+    {
+      "rule": "memory_pressure_gc_stalls",
+      "fired": true,
+      "facts": {
+        "longRunningThreads": 7,
+        "gcTimeDeltaMs": 7250,
+        "gcTimeTotalMs": 37250,
+        "thresholdLongRunningThreads": 5,
+        "thresholdGcDeltaMs": 5000
+      }
+    }
+  ]
+}
