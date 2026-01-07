@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+env/
+.env
+venv/
+ENV/
+.env.bak
+
+# Installer logs
+tests/.pytest_cache
+
+# Other
+*.log
+*.pot
+.idea/
