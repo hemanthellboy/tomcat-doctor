@@ -1,0 +1,21 @@
+# Tomcat Doctor Analyzer - Python Dependencies
+# Core dependencies for production monitoring toolkit
+
+# No heavy ML/data science dependencies - keeping it lightweight and operational
+
+# Testing
+pytest>=7.4.0,<8.0.0
+pytest-cov>=4.1.0,<5.0.0
+
+# Code quality
+pylint>=3.0.0,<4.0.0
+black>=23.0.0,<24.0.0
+mypy>=1.5.0,<2.0.0
+
+# Optional monitoring integrations (commented out by default)
+# Uncomment if you want to expose metrics to Prometheus
+# prometheus-client>=0.17.0,<1.0.0
+
+# Optional for enhanced alerting
+# slack-sdk>=3.21.0,<4.0.0  # For Slack notifications
+# requests>=2.31.0,<3.0.0   # For webhook integrations
